@@ -14,7 +14,8 @@
   <body class="spotlight-body">
     {% assign p = site.data.spotlight %}
 
-    <main class="spotlight-fullscreen" role="main">
+    <main class="spotlight-fullscreen" role="main" id="spotlight-root">
+      <button type="button" class="spotlight-info-toggle" id="spotlight-info-toggle" aria-expanded="false" aria-controls="spotlight-extra">Show more info</button>
       <!-- Background Layer (Video, Custom Image, or Stylized Atmosphere) -->
       <div
         class="spotlight-bg {% if p.hero_image == blank and p.hero_video == blank %}spotlight-bg-default{% endif %}"
@@ -45,55 +46,175 @@
         <div class="spotlight-overlay"></div>
       </div>
 
-      <!-- Bottom-Offset Swiss / Terminal Hero Content -->
+      <!-- Swiss / Terminal Hero, Demo Slot, Producer Specs & Bottom Bar -->
       <div class="spotlight-content-wrapper">
-        <div class="spotlight-hero-box">
-          {% if p.subtitle != blank %}
-            <div class="spotlight-meta-row">
-              <span class="spotlight-hero-subtitle">{{ p.subtitle }}</span>
+        <div class="spotlight-main-stack">
+          <section class="spotlight-hero-box" aria-label="Overview">
+            {% if p.subtitle != blank %}
+              <div class="spotlight-meta-row">
+                <span class="spotlight-hero-subtitle">{{ p.subtitle }}</span>
+              </div>
+            {% endif %}
+
+            <h1 class="spotlight-hero-title">{{ p.title }}</h1>
+
+            {% if p.tagline != blank %}
+              <p class="spotlight-hero-tagline spotlight-extra">{{ p.tagline }}</p>
+            {% endif %}
+
+            {% if p.lead != blank %}
+              <p class="spotlight-hero-lead spotlight-extra">{{ p.lead }}</p>
+            {% endif %}
+
+            <!-- Action Buttons Deck -->
+            <div class="spotlight-button-deck">
+              {% if p.download %}
+                {% assign dl_url = p.download.url %}
+                {% if dl_url contains '://' %}
+                  <a
+                    href="{{ dl_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="spotlight-cta-btn spotlight-cta-primary"
+                    id="cta-download-btn"
+                  >
+                    <span>{{ p.download.label }}</span>
+                    <span class="spotlight-arrow" aria-hidden="true">&#8595;</span>
+                  </a>
+                {% elsif dl_url contains '#' %}
+                  <a
+                    href="{{ dl_url }}"
+                    class="spotlight-cta-btn spotlight-cta-primary"
+                    id="cta-download-btn"
+                  >
+                    <span>{{ p.download.label }}</span>
+                    <span class="spotlight-arrow" aria-hidden="true">&#8595;</span>
+                  </a>
+                {% else %}
+                  <a
+                    href="{{ dl_url | relative_url }}"
+                    download
+                    class="spotlight-cta-btn spotlight-cta-primary"
+                    id="cta-download-btn"
+                  >
+                    <span>{{ p.download.label }}</span>
+                    <span class="spotlight-arrow" aria-hidden="true">&#8595;</span>
+                  </a>
+                {% endif %}
+              {% endif %}
+
+              {% if p.patreon %}
+                <a
+                  href="{{ p.patreon.url }}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="spotlight-cta-btn spotlight-cta-secondary"
+                  id="cta-patreon-btn"
+                >
+                  <span>{{ p.patreon.label }}</span>
+                  <span class="spotlight-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              {% endif %}
             </div>
-          {% endif %}
 
-          <h1 class="spotlight-hero-title">{{ p.title }}</h1>
+            {% if p.cta_note != blank %}
+              <p class="spotlight-cta-note spotlight-extra">{{ p.cta_note }}</p>
+            {% endif %}
 
-          {% if p.tagline != blank %}
-            <p class="spotlight-hero-tagline">{{ p.tagline }}</p>
-          {% endif %}
+            <!-- Subtle Tertiary Waitlist Link -->
+            {% if p.subscription %}
+              <div class="spotlight-notify-row spotlight-extra">
+                {% if p.subscription.google_form_url != blank %}
+                  <a
+                    href="{{ p.subscription.google_form_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="spotlight-tertiary-link"
+                    id="cta-subscribe-btn"
+                  >
+                    <span>{{ p.subscription.label }}</span>
+                    <span class="spotlight-arrow" aria-hidden="true">&#8599;</span>
+                  </a>
+                {% else %}
+                  <button
+                    type="button"
+                    class="spotlight-tertiary-link"
+                    id="cta-notify-modal-trigger"
+                  >
+                    <span>{{ p.subscription.label }}</span>
+                  </button>
+                {% endif %}
+              </div>
+            {% endif %}
+          </section>
 
-          <!-- Action Buttons Deck -->
-          <div class="spotlight-button-deck">
-            <!-- Patreon Alpha CTA -->
-            <a
-              href="{{ p.patreon.url }}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="spotlight-cta-btn spotlight-cta-primary"
-              id="cta-patreon-btn"
-            >
-              <span>{{ p.patreon.label }}</span>
-              <span class="spotlight-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-
-            <!-- Subscription CTA: "Send to me when it's ready" -->
-            {% if p.subscription.google_form_url != blank %}
-              <a
-                href="{{ p.subscription.google_form_url }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="spotlight-cta-btn spotlight-cta-secondary"
-                id="cta-subscribe-btn"
-              >
-                <span>{{ p.subscription.label }}</span>
-                <span class="spotlight-arrow" aria-hidden="true">&#8599;</span>
-              </a>
+          <div class="spotlight-extra spotlight-extra-stack" id="spotlight-extra">
+            <!-- Demo Media Slot (15-20s muted/looping analyzer & threshold highlights clip) -->
+            {% if p.demo_video.webm != blank or p.demo_video.mp4 != blank %}
+              <section class="spotlight-demo-slot" aria-label="Analyzer and threshold highlights demo">
+                <div class="spotlight-demo-frame">
+                  <video
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    {% if p.demo_video.poster != blank %}poster="{{ p.demo_video.poster | relative_url }}"{% endif %}
+                    class="spotlight-demo-video"
+                  >
+                    {% if p.demo_video.webm != blank %}
+                      <source src="{{ p.demo_video.webm | relative_url }}" type="video/webm">
+                    {% endif %}
+                    {% if p.demo_video.mp4 != blank %}
+                      <source src="{{ p.demo_video.mp4 | relative_url }}" type="video/mp4">
+                    {% endif %}
+                  </video>
+                </div>
+                {% if p.demo_video.caption != blank %}
+                  <p class="spotlight-demo-caption">{{ p.demo_video.caption }}</p>
+                {% endif %}
+              </section>
             {% else %}
-              <button
-                type="button"
-                class="spotlight-cta-btn spotlight-cta-secondary"
-                id="cta-notify-modal-trigger"
-              >
-                <span>{{ p.subscription.label }}</span>
-              </button>
+              <!--
+                Demo media slot placeholder:
+                Drop a 15-20s muted/looping clip of the analyzer & threshold highlights into assets/video/
+                and set demo_video.mp4 / demo_video.webm in _data/spotlight.yml to render:
+                <section class="spotlight-demo-slot" aria-label="Analyzer and threshold highlights demo">
+                  <div class="spotlight-demo-frame">
+                    <video autoplay loop muted playsinline preload="metadata" class="spotlight-demo-video">
+                      <source src="{{ '/assets/video/deq-v005-analyzer-demo.webm' | relative_url }}" type="video/webm">
+                      <source src="{{ '/assets/video/deq-v005-analyzer-demo.mp4' | relative_url }}" type="video/mp4">
+                    </video>
+                  </div>
+                </section>
+              -->
+            {% endif %}
+
+            <!-- Producer Spec Strip -->
+            {% if p.specs and p.specs.size > 0 %}
+              <section class="spotlight-specs" aria-label="Technical specifications">
+                <div class="spotlight-section-label">Specs</div>
+                <dl class="spotlight-spec-grid">
+                  {% for spec in p.specs %}
+                    <div class="spotlight-spec-item">
+                      <dt class="spotlight-spec-title">{{ spec.title }}</dt>
+                      <dd class="spotlight-spec-detail">{{ spec.detail }}</dd>
+                    </div>
+                  {% endfor %}
+                </dl>
+              </section>
+            {% endif %}
+
+            <!-- Compatibility & Alpha Feedback Block -->
+            {% if p.compatibility %}
+              <section class="spotlight-compat" aria-label="Compatibility and alpha feedback">
+                {% if p.compatibility.tested_on != blank %}
+                  <p class="spotlight-compat-line">{{ p.compatibility.tested_on }}</p>
+                {% endif %}
+                {% if p.compatibility.alpha_note != blank %}
+                  <p class="spotlight-compat-note">{{ p.compatibility.alpha_note }}</p>
+                {% endif %}
+              </section>
             {% endif %}
           </div>
         </div>
@@ -142,7 +263,7 @@
               rel="noopener noreferrer"
               class="spotlight-modal-patreon-link"
             >
-              <span>want to get Early Access? Support the development on Patreon</span>
+              <span>Want early access to alpha/beta builds? Check Patreon (€3/mo)</span>
               <span class="spotlight-arrow" aria-hidden="true">&#8599;</span>
             </a>
           </div>
@@ -217,7 +338,7 @@
                   body: body.toString()
                 });
               }
-              statusMsg.textContent = "[OK] You're on the list! We will send you the first version upon release.";
+              statusMsg.textContent = "[OK] You're on the list — you'll get a ping when a new free build drops.";
               emailInput.value = '';
               if (inputRow) inputRow.style.display = 'none';
               if (patreonNote) patreonNote.style.display = 'block';
@@ -237,6 +358,22 @@
           });
         }
       });
+    </script>
+    <script>
+      (function () {
+        var root = document.getElementById('spotlight-root');
+        var btn = document.getElementById('spotlight-info-toggle');
+        var video = document.querySelector('.spotlight-video');
+        // Safari blocks muted autoplay in Low Power Mode; retry now and on first interaction.
+        function playVideo() { if (video && video.paused) video.play().catch(function () {}); }
+        playVideo();
+        document.addEventListener('pointerdown', playVideo, { once: true });
+        btn.addEventListener('click', function () {
+          var open = root.classList.toggle('is-expanded');
+          btn.setAttribute('aria-expanded', open);
+          btn.textContent = open ? 'Hide info' : 'Show more info';
+        });
+      })();
     </script>
   </body>
 </html>

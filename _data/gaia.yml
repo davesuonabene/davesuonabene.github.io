@@ -18,6 +18,7 @@ objects:
   - id: "deq"
     code: "01"
     label: "dEQ"
+    tagline: "8-band dynamic EQ for Max for Live"
     url: "/dEQ/"
     external: false
     lat: 18

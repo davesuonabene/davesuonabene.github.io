@@ -1,84 +1,98 @@
-- title: General Information
-  type: map
-  contents:
-    - name: Nome
-      value: Davide Abou Rachid
-    - name: Nato il
-      value: 27 Agosto 2000
-    - name: Lingue
-      value: Italiano, Inglese
+# Single source of truth for /cv/ (web) and /cv/print/ (automated PDF).
+#
+# Tier rules:
+#   tier: main     -> appears on PDF page 1 AND on /cv/
+#   tier: extended -> (or omitted) appears on /cv/ AND flows onto PDF page 2+
+#                     (PDF page 2+ is only rendered when at least one extended item exists)
 
-- title: Titolo di Studio
-  type: time_table
-  contents:
-    - title: Laurea in Informatica Musicale
-      institution: Università degli studi di Milano
-      year: 2023
-      description:
-        - Tesi: Ricerca su tecniche e tecnologie per la composizione di 'Type Beats'
-#        - Description 2.
-#        - title: Description 3.
-#          contents:
-#            - Sub-description 1.
+basics:
+  name: Davide Abou Rachid
+  first_name: Davide
+  last_name: Abou Rachid
+  tagline:
+    - Tecnico Audio Video.
+    - Programmazione di sistemi multimediali interattivi.
+  # structured fields for /assets/json/resume.json (display uses info below)
+  email: davesuonabene@gmail.com
+  phone: (+39) 342 586 5105
+  url: https://davesuonabene.github.io/cv/
+  location:
+    city: Milano
+    region: MI
+    countryCode: IT
+  languages:
+    - language: Italiano
+      fluency: Madrelingua
+    - language: Inglese
+      fluency: B2
 
-- title: Esperienza Professionale
-  type: time_table
-  contents:
-    - title: Fonico, Tecnico Audio Luci
-      institution: NAMA, Nuovo Anfiteatro Martesana
-      year: 2024-Current
-#      description:
-#        - Description 1.
-#        - Description 2.
-#        - title: Description 3.
-#          contents:
-#            - Sub-description 1.
-#            - Sub-description 2.
-    - title: Tecnico VR
-      institution: Excalibar, Bar Martinitt, Milano
-      year: 2023 - 2024
-#      description:
-#        - Description 1.
-#        - Description 2.
-    - title: Produzione Musicale per Artisti e Pubblicità
-      institution: Freelance
-      year: 2021-2023
-#      description:
-#        - Description 1.
-#        - Description 2.
-      
-- title: Progetti
-  type: time_table
-  contents:
-    - title: <a href="https://macchinette.xyz">Macchinette.xyz</a>
-#      year: 2015-now
-#      description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
+info:
+  - Milano, (MI)
+  - (+39) 342 586 5105
+  - davesuonabene@gmail.com
+  - Patente B
+  - Italiano, madrelingua
+  - Inglese, B2
 
-#- title: Honors and Awards
-#  type: time_table
-#  contents:
-#    - year: 1921
-#      items:
-#        - Nobel Prize in Physics
-#        - Matteucci Medal
-#    - year: 2029
-#      items:
-#        - Max Planck Medal
+education:
+  - degree: Laurea in Informatica Musicale
+    institution: Università degli Studi Statale di Milano
+    dates: 2019 - 2023
+    area: Informatica Musicale
+    studyType: Laurea
+    start: "2019"
+    end: "2023"
+    tier: main
 
-#- title: Academic Interests
-#  type: nested_list
-#  contents:
-#    - title: Topic 1.
-#      items:
-#        - Description 1.
-#        - Description 2.
-#    - title: Topic 2.
-#      items:
-#        - Description 1.
-#        - Description 2.
+software:
+  - name: Ableton Live
+    tier: main
+  - name: TouchDesigner
+    tier: main
+  - name: Gemini AI (Antigravity)
+    tier: main
 
-- title: Other Interests
-  type: list
-  contents:
-    - Programmazione per il Web
-    - 
+experience:
+  - place: NAMA, Nuovo Anfiteatro Martesana
+    role: Fonico FOH
+    dates: MAGGIO 2024 - PRESENTE
+    start: "2024-05"
+    tier: main
+    highlights:
+      - Tecnica Audio FOH e backline.
+      - Gestione e setup per concerti, talk e comedy, DJ Set.
+      - In autonomia o in squadra.
+
+  - place: VIBES (ex Sio), Milano Bicocca
+    role: Tecnico Audio/Luci
+    dates: GENNAIO 2025 - PRESENTE
+    start: "2025-01"
+    tier: main
+    highlights:
+      - Montaggio e calibrazione impianto audio.
+      - Assistenza tecnica notturna per il corretto funzionamento di audio, luci e led wall.
+
+  - place: EXCALIBAR, Bar dei Martinitt
+    role: Tecnico per il VR
+    dates: GIUGNO 2023 - MAGGIO 2024
+    start: "2023-06"
+    end: "2024-05"
+    tier: main
+
+events:
+  - text: Milano Sud Festival — Fonico FOH (2026)
+    tier: main
+  - text: NAMA Summer Arena — Fonico FOH (2025, 2026)
+    tier: main
+  - text: Besio Sound Co. — Service e Assistenza (2026)
+    tier: main
+  - text: Play Group srl — Service e Assistenza (2026)
+    tier: main
+  - text: Hangar Bicocca - “Perseverare Diabolicum” (2026) con Impresa Sociale Kuroko
+    tier: main
+
+# Optional extra sections that appear on /cv/ and on PDF page 2+:
+# extended_sections:
+#   - title: PROGETTI SELEZIONATI
+#     items:
+#       - text: ...

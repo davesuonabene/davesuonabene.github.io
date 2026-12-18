@@ -94,6 +94,10 @@ jobs:
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
+      - name: Generate CV PDF 📄
+        run: |
+          mkdir -p _site/assets/pdf
+          google-chrome --headless=new --disable-gpu --no-sandbox --print-to-pdf="_site/assets/pdf/Davide_Abou_Rachid_CV.pdf" --no-pdf-header-footer "file://$PWD/_site/cv/print/index.html"
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss

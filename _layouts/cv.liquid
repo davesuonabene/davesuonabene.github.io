@@ -1,127 +1,272 @@
 ---
 layout: default
 ---
-{% unless site.data.resume %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            {% if page.cv_pdf contains '://' %}
-              href="{{ page.cv_pdf }}"
-            {% else %}
-              href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}"
-            {% endif %}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-          >
-            <i class="fa-solid fa-file-pdf"></i>
-          </a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
-      {% endif %}
-    </header>
+{% assign cv = site.data.cv %}
+<link rel="alternate" type="application/json" title="JSON Resume" href="{{ '/assets/json/resume.json' | relative_url }}">
+<style>
+  .cv-sheet {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0.5rem 0 2.5rem;
+    color: var(--global-text-color);
+  }
+  .cv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .cv-name {
+    font-size: 2.15rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.6rem;
+    color: var(--global-text-color);
+  }
+  .cv-tagline {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--global-text-color-light);
+  }
+  .cv-tagline span {
+    display: block;
+  }
+  .cv-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--global-text-color);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .cv-pdf-btn:hover {
+    border-color: var(--global-theme-color);
+    color: var(--global-theme-color);
+    text-decoration: none;
+  }
+  .cv-actions { display: flex; align-items: center; gap: 0.75rem; }
+  .cv-json-link { font-size: 0.78rem; letter-spacing: 0.05em; color: var(--global-text-color-light); text-decoration: none; }
+  .cv-json-link:hover { color: var(--global-theme-color); text-decoration: none; }
+  .cv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(210px, 0.9fr);
+    gap: 2.75rem;
+    align-items: start;
+  }
+  .cv-section {
+    margin-bottom: 2rem;
+  }
+  .cv-section:last-child {
+    margin-bottom: 0;
+  }
+  .cv-section-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    margin: 0 0 1rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+  .cv-entry {
+    margin-bottom: 1.25rem;
+  }
+  .cv-entry:last-child {
+    margin-bottom: 0;
+  }
+  .cv-entry-head {
+    font-size: 0.98rem;
+    line-height: 1.35;
+    margin: 0 0 0.15rem;
+  }
+  .cv-entry-place {
+    font-weight: 600;
+  }
+  .cv-entry-dates {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--global-text-color-light);
+    margin: 0 0 0.4rem;
+  }
+  .cv-list {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  .cv-list li {
+    margin-bottom: 0.25rem;
+  }
+  .cv-plain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+  .cv-plain-list li {
+    margin-bottom: 0.3rem;
+  }
+  .cv-edu-degree {
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .cv-edu-inst {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--global-text-color-light);
+  }
+  .cv-edu-dates {
+    font-size: 0.82rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.15rem;
+  }
+  @media (max-width: 767px) {
+    .cv-top {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .cv-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>
 
-    <article>
-      <div class="cv">
-        {% for entry in site.data.cv %}
-          <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
-              {% else %}
-                {{ entry.contents }}
+<div class="cv-sheet">
+  <header class="cv-top">
+    <div>
+      <h1 class="cv-name">{{ cv.basics.name }}</h1>
+      {% if cv.basics.tagline %}
+        <p class="cv-tagline">
+          {% for line in cv.basics.tagline %}
+            <span>{{ line }}</span>
+          {% endfor %}
+        </p>
+      {% endif %}
+    </div>
+    <div class="cv-actions">
+    {% if page.cv_pdf %}
+      <a
+        href="{% if page.cv_pdf contains '://' %}{{ page.cv_pdf }}{% else %}{{ '/assets/pdf/' | append: page.cv_pdf | relative_url }}{% endif %}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cv-pdf-btn"
+      >
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+        <span>Scarica PDF</span>
+      </a>
+    {% endif %}
+      <a href="{{ '/assets/json/resume.json' | relative_url }}" class="cv-json-link" title="JSON Resume">JSON</a>
+    </div>
+  </header>
+
+  <div class="cv-grid">
+    <div class="cv-main">
+      {% if cv.experience and cv.experience.size > 0 %}
+        <section class="cv-section">
+          <h2 class="cv-section-title">ESPERIENZE E ATTIVITA’ PRESENTE</h2>
+          {% for item in cv.experience %}
+            <div class="cv-entry">
+              <div class="cv-entry-head">
+                <span class="cv-entry-place">{{ item.place }}</span>{% if item.role %} — {{ item.role }}{% endif %}
+              </div>
+              {% if item.dates %}
+                <div class="cv-entry-dates">{{ item.dates }}</div>
+              {% endif %}
+              {% if item.highlights and item.highlights.size > 0 %}
+                <ul class="cv-list">
+                  {% for h in item.highlights %}
+                    <li>{{ h }}</li>
+                  {% endfor %}
+                </ul>
               {% endif %}
             </div>
-          </div>
-        {% endfor %}
-      </div>
-    </article>
-  </div>
-{% else %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            {% if page.cv_pdf contains '://' %}
-              href="{{ page.cv_pdf }}"
-            {% else %}
-              href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}"
-            {% endif %}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-          >
-            <i class="fa-solid fa-file-pdf"></i>
-          </a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
+          {% endfor %}
+        </section>
       {% endif %}
-    </header>
 
-    <article>
-      <div class="cv">
-        {% for data in site.data.resume %}
-          {% if site.jsonresume and site.jsonresume.size > 0 %}
-            {% unless site.jsonresume contains data[0] %}
-              {% continue %}
-            {% endunless %}
-          {% endif %}
-          {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-          <a class="anchor" id="{{ data[0] }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h3>
-            <div>
-              {% case data[0] %}
-                {% when 'basics' %}
-                  {% include resume/basics.liquid %}
-                {% when 'education' %}
-                  {% include resume/education.liquid %}
-                {% when 'work' %}
-                  {% include resume/work.liquid %}
-                {% when 'volunteer' %}
-                  {% include resume/volunteer.liquid %}
-                {% when 'projects' %}
-                  {% include resume/projects.liquid %}
-                {% when 'awards' %}
-                  {% include resume/awards.liquid %}
-                {% when 'skills' %}
-                  {% include resume/skills.liquid %}
-                {% when 'publications' %}
-                  {% include resume/publications.liquid %}
-                {% when 'languages' %}
-                  {% include resume/languages.liquid %}
-                {% when 'interests' %}
-                  {% include resume/interests.liquid %}
-                {% when 'certificates' %}
-                  {% include resume/certificates.liquid %}
-                {% when 'references' %}
-                  {% include resume/references.liquid %}
-                {% else %}
+      {% if cv.events and cv.events.size > 0 %}
+        <section class="cv-section">
+          <h2 class="cv-section-title">EVENTI E COLLABORAZIONI</h2>
+          <ul class="cv-plain-list">
+            {% for ev in cv.events %}
+              <li>{{ ev.text | default: ev }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
 
-              {% endcase %}
-            </div>
-          </div>
+      {% if cv.extended_sections and cv.extended_sections.size > 0 %}
+        {% for sec in cv.extended_sections %}
+          <section class="cv-section">
+            <h2 class="cv-section-title">{{ sec.title }}</h2>
+            <ul class="cv-plain-list">
+              {% for it in sec.items %}
+                <li>{{ it.text | default: it }}</li>
+              {% endfor %}
+            </ul>
+          </section>
         {% endfor %}
-      </div>
-    </article>
+      {% endif %}
+    </div>
+
+    <aside class="cv-side">
+      {% if cv.info and cv.info.size > 0 %}
+        <section class="cv-section">
+          <h2 class="cv-section-title">CONTATTI e INFO</h2>
+          <ul class="cv-plain-list">
+            {% for line in cv.info %}
+              <li>
+                {% if line contains '@' %}
+                  <a href="mailto:{{ line }}">{{ line }}</a>
+                {% else %}
+                  {{ line }}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if cv.education and cv.education.size > 0 %}
+        <section class="cv-section">
+          <h2 class="cv-section-title">ISTRUZIONE</h2>
+          {% for edu in cv.education %}
+            <div class="cv-entry">
+              <div class="cv-edu-degree">{{ edu.degree }}</div>
+              <div class="cv-edu-inst">{{ edu.institution }}</div>
+              {% if edu.dates %}
+                <div class="cv-edu-dates">{{ edu.dates }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% if cv.software and cv.software.size > 0 %}
+        <section class="cv-section">
+          <h2 class="cv-section-title">SOFTWARE PRINCIPALI</h2>
+          <ul class="cv-plain-list">
+            {% for sw in cv.software %}
+              <li>{{ sw.name | default: sw }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+    </aside>
   </div>
-{% endunless %}
+</div>

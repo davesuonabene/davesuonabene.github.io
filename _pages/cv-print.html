@@ -1,0 +1,365 @@
+---
+layout: none
+permalink: /cv/print/
+sitemap: false
+---
+{% assign cv = site.data.cv %}
+{% assign has_extended = false %}
+{% for item in cv.experience %}{% unless item.tier == 'main' %}{% assign has_extended = true %}{% endunless %}{% endfor %}
+{% for item in cv.events %}{% unless item.tier == 'main' %}{% assign has_extended = true %}{% endunless %}{% endfor %}
+{% for item in cv.education %}{% unless item.tier == 'main' %}{% assign has_extended = true %}{% endunless %}{% endfor %}
+{% for item in cv.software %}{% unless item.tier == 'main' %}{% assign has_extended = true %}{% endunless %}{% endfor %}
+{% if cv.extended_sections and cv.extended_sections.size > 0 %}{% assign has_extended = true %}{% endif %}
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ cv.basics.name }} — Curriculum Vitae</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #141414;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 9.7pt;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    @media screen {
+      body {
+        background: #f4f4f5;
+        padding: 24px 16px;
+      }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto 24px;
+        padding: 14mm 15mm;
+        background: #ffffff;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
+      }
+    }
+    @media print {
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+    .header {
+      margin-bottom: 9mm;
+    }
+    .name {
+      font-size: 25pt;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin: 0 0 3.5mm;
+      color: #0e0e0e;
+    }
+    .name span {
+      display: block;
+    }
+    .tagline {
+      margin: 0;
+      font-size: 10pt;
+      line-height: 1.42;
+      color: #444444;
+    }
+    .tagline span {
+      display: block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.85fr 0.95fr;
+      gap: 11mm;
+      align-items: start;
+    }
+    .section {
+      margin-bottom: 7.5mm;
+    }
+    .section:last-child {
+      margin-bottom: 0;
+    }
+    .section-title {
+      font-size: 7.8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555555;
+      margin: 0 0 3.5mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 0.6pt solid #dcdcdc;
+    }
+    .entry {
+      margin-bottom: 4.8mm;
+      break-inside: avoid;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    .entry-head {
+      font-size: 9.9pt;
+      line-height: 1.32;
+      margin: 0 0 0.7mm;
+    }
+    .entry-place {
+      font-weight: 700;
+      color: #111111;
+    }
+    .entry-dates {
+      font-size: 7.7pt;
+      letter-spacing: 0.05em;
+      color: #666666;
+      margin: 0 0 1.6mm;
+    }
+    ul.bullets {
+      margin: 0;
+      padding-left: 4.2mm;
+    }
+    ul.bullets li {
+      margin-bottom: 0.9mm;
+    }
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+    ul.plain {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    ul.plain li {
+      margin-bottom: 1.4mm;
+      line-height: 1.42;
+    }
+    ul.plain li:last-child {
+      margin-bottom: 0;
+    }
+    .edu-degree {
+      font-weight: 700;
+      line-height: 1.32;
+    }
+    .edu-inst {
+      color: #333333;
+      line-height: 1.36;
+      margin-top: 0.6mm;
+    }
+    .edu-dates {
+      font-size: 8.5pt;
+      color: #666666;
+      margin-top: 0.8mm;
+    }
+    .extended-page {
+      break-before: page;
+      page-break-before: always;
+    }
+    .extended-header {
+      font-size: 8.5pt;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #666666;
+      margin: 0 0 7mm;
+      padding-bottom: 2mm;
+      border-bottom: 0.6pt solid #dcdcdc;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1 class="name">
+        {% if cv.basics.first_name and cv.basics.last_name %}
+          <span>{{ cv.basics.first_name }}</span>
+          <span>{{ cv.basics.last_name }}</span>
+        {% else %}
+          {{ cv.basics.name }}
+        {% endif %}
+      </h1>
+      {% if cv.basics.tagline %}
+        <p class="tagline">
+          {% for line in cv.basics.tagline %}
+            <span>{{ line }}</span>
+          {% endfor %}
+        </p>
+      {% endif %}
+    </header>
+
+    <div class="grid">
+      <div class="col-main">
+        <section class="section">
+          <h2 class="section-title">ESPERIENZE E ATTIVITA’ PRESENTE</h2>
+          {% for item in cv.experience %}
+            {% if item.tier == 'main' %}
+              <div class="entry">
+                <div class="entry-head">
+                  <span class="entry-place">{{ item.place }}</span>{% if item.role %} — {{ item.role }}{% endif %}
+                </div>
+                {% if item.dates %}
+                  <div class="entry-dates">{{ item.dates }}</div>
+                {% endif %}
+                {% if item.highlights and item.highlights.size > 0 %}
+                  <ul class="bullets">
+                    {% for h in item.highlights %}
+                      <li>{{ h }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">EVENTI E COLLABORAZIONI</h2>
+          <ul class="plain">
+            {% for ev in cv.events %}
+              {% if ev.tier == 'main' %}
+                <li>{{ ev.text | default: ev }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </section>
+      </div>
+
+      <aside class="col-side">
+        <section class="section">
+          <h2 class="section-title">CONTATTI e INFO</h2>
+          <ul class="plain">
+            {% for line in cv.info %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">ISTRUZIONE</h2>
+          {% for edu in cv.education %}
+            {% if edu.tier == 'main' %}
+              <div class="entry">
+                <div class="edu-degree">{{ edu.degree }}</div>
+                <div class="edu-inst">{{ edu.institution }}</div>
+                {% if edu.dates %}
+                  <div class="edu-dates">{{ edu.dates }}</div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">SOFTWARE PRINCIPALI</h2>
+          <ul class="plain">
+            {% for sw in cv.software %}
+              {% if sw.tier == 'main' %}
+                <li>{{ sw.name | default: sw }}</li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  {% if has_extended %}
+    <section class="page extended-page">
+      <div class="extended-header">{{ cv.basics.name }} — Ulteriori esperienze e dettagli</div>
+
+      {% assign ext_exp = false %}
+      {% for item in cv.experience %}{% unless item.tier == 'main' %}{% assign ext_exp = true %}{% endunless %}{% endfor %}
+      {% if ext_exp %}
+        <section class="section">
+          <h2 class="section-title">ESPERIENZE</h2>
+          {% for item in cv.experience %}
+            {% unless item.tier == 'main' %}
+              <div class="entry">
+                <div class="entry-head">
+                  <span class="entry-place">{{ item.place }}</span>{% if item.role %} — {{ item.role }}{% endif %}
+                </div>
+                {% if item.dates %}<div class="entry-dates">{{ item.dates }}</div>{% endif %}
+                {% if item.highlights and item.highlights.size > 0 %}
+                  <ul class="bullets">
+                    {% for h in item.highlights %}<li>{{ h }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            {% endunless %}
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% assign ext_ev = false %}
+      {% for item in cv.events %}{% unless item.tier == 'main' %}{% assign ext_ev = true %}{% endunless %}{% endfor %}
+      {% if ext_ev %}
+        <section class="section">
+          <h2 class="section-title">EVENTI E COLLABORAZIONI</h2>
+          <ul class="plain">
+            {% for ev in cv.events %}
+              {% unless ev.tier == 'main' %}
+                <li>{{ ev.text | default: ev }}</li>
+              {% endunless %}
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% assign ext_edu = false %}
+      {% for item in cv.education %}{% unless item.tier == 'main' %}{% assign ext_edu = true %}{% endunless %}{% endfor %}
+      {% if ext_edu %}
+        <section class="section">
+          <h2 class="section-title">ISTRUZIONE</h2>
+          {% for edu in cv.education %}
+            {% unless edu.tier == 'main' %}
+              <div class="entry">
+                <div class="edu-degree">{{ edu.degree }}</div>
+                <div class="edu-inst">{{ edu.institution }}</div>
+                {% if edu.dates %}<div class="edu-dates">{{ edu.dates }}</div>{% endif %}
+              </div>
+            {% endunless %}
+          {% endfor %}
+        </section>
+      {% endif %}
+
+      {% assign ext_sw = false %}
+      {% for item in cv.software %}{% unless item.tier == 'main' %}{% assign ext_sw = true %}{% endunless %}{% endfor %}
+      {% if ext_sw %}
+        <section class="section">
+          <h2 class="section-title">SOFTWARE</h2>
+          <ul class="plain">
+            {% for sw in cv.software %}
+              {% unless sw.tier == 'main' %}
+                <li>{{ sw.name | default: sw }}</li>
+              {% endunless %}
+            {% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+
+      {% if cv.extended_sections and cv.extended_sections.size > 0 %}
+        {% for sec in cv.extended_sections %}
+          <section class="section">
+            <h2 class="section-title">{{ sec.title }}</h2>
+            <ul class="plain">
+              {% for it in sec.items %}
+                <li>{{ it.text | default: it }}</li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endfor %}
+      {% endif %}
+    </section>
+  {% endif %}
+</body>
+</html>

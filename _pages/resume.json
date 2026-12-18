@@ -1,0 +1,57 @@
+---
+layout: none
+permalink: /assets/json/resume.json
+sitemap: false
+---
+{%- assign cv = site.data.cv -%}
+{%- assign b = cv.basics -%}
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": {{ b.name | jsonify }},
+    "label": {{ b.tagline | first | remove: '.' | jsonify }},
+    "email": {{ b.email | jsonify }},
+    "phone": {{ b.phone | jsonify }},
+    "url": {{ b.url | jsonify }},
+    "summary": {{ b.tagline | join: ' ' | jsonify }},
+    "location": { "city": {{ b.location.city | jsonify }}, "region": {{ b.location.region | jsonify }}, "countryCode": {{ b.location.countryCode | jsonify }} }
+  },
+  "work": [
+    {%- for w in cv.experience %}
+    {
+      "name": {{ w.place | jsonify }},
+      "position": {{ w.role | jsonify }}{% if w.start %},
+      "startDate": {{ w.start | jsonify }}{% endif %}{% if w.end %},
+      "endDate": {{ w.end | jsonify }}{% endif %},
+      "highlights": {% if w.highlights %}{{ w.highlights | jsonify }}{% else %}[]{% endif %}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "projects": [
+    {%- for e in cv.events %}
+    { "name": {{ e.text | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "education": [
+    {%- for e in cv.education %}
+    {
+      "institution": {{ e.institution | jsonify }},
+      "area": {{ e.area | jsonify }},
+      "studyType": {{ e.studyType | jsonify }},
+      "startDate": {{ e.start | jsonify }},
+      "endDate": {{ e.end | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ],
+  "skills": [
+    {
+      "name": "Software principali",
+      "keywords": [{% for s in cv.software %}{{ s.name | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+    }
+  ],
+  "languages": [
+    {%- for l in b.languages %}
+    { "language": {{ l.language | jsonify }}, "fluency": {{ l.fluency | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

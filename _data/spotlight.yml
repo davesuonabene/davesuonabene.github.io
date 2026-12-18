@@ -3,8 +3,9 @@
 
 id: "deq-eight"
 title: "dEQ Eight"
-subtitle: "Max for Live Device"
-tagline: "The EQ Eight you know and love — now fully dynamic."
+subtitle: "Max for Live"
+tagline: "8-band dynamic EQ for Max for Live"
+lead: "8-band dynamic equalizer for Ableton Live (Max for Live). Same layout as stock EQ Eight, with per-band Threshold, Dyn Range, internal/external sidechain, and dual-resolution FFT analyzer in v0.05."
 
 # Bottom links: return to GAIA and exit link to original site
 gaia_link:
@@ -25,17 +26,58 @@ hero_video:
   mp4: "assets/video/dEQ_HQ_169.mp4"
   poster: "assets/video/dEQ_HQ_169_poster.jpg"
 
-# Action Buttons:
+# Dedicated Demo Media Slot (15-20s muted/looping clip of analyzer & threshold highlights):
+# Drop your exported clip (from Desktop\dEQ assets\) into assets/video/ and uncomment the paths below.
+demo_video:
+  webm: ""
+  mp4: ""
+  poster: ""
+  caption: "Dual-resolution FFT analyzer & threshold tip highlights (v0.05)"
+  # webm: "assets/video/deq-v005-analyzer-demo.webm"
+  # mp4: "assets/video/deq-v005-analyzer-demo.mp4"
+  # poster: "assets/video/deq-v005-analyzer-demo-poster.jpg"
+
+# Action Buttons (free-first, soft time-delay model):
+download:
+  url: "https://github.com/davesuonabene/davesuonabene.github.io/releases/download/v0.04/dEQ.Eight.Alpha.v0.04.amxd"
+  label: "Download v0.04 (free)"
+
 patreon:
   url: "https://www.patreon.com/davesuonabene"
-  label: "Get the Alpha on Patreon"
+  label: "Patreon v0.05 (€3/mo)"
+
+cta_note: "v0.05 is available on Patreon (€3/mo) before its free release."
 
 subscription:
-  label: "Send to me when it's ready"
-  modal_title: "Get dEQ Eight in your inbox"
-  modal_description: "Leave your email and receive the first free release directly in your inbox the moment it's ready."
+  label: "Release notification"
+  modal_title: "Release notification"
+  modal_description: "Email notification when the next free build is published."
   # Headless Google Form configuration (submits directly from the custom modal via fetch):
   google_form_action: "https://docs.google.com/forms/d/e/1FAIpQLSdrEYixFVkwXDpt36a2X5V5LX-9KOYpd6jEaVveJ-MwYIyKzw/formResponse"
   google_form_entry: "entry.235927503"
-  # Optional: If set, clicking the main button opens this URL directly instead of the modal:
+  # Optional: If set, clicking the notify link opens this URL directly instead of the modal:
   google_form_url: ""
+
+# Producer Spec Strip (verified facts only):
+specs:
+  - title: "8 bands, same layout as stock EQ Eight"
+    detail: ""
+  - title: "64-bit Cytomic ZDF state-variable filters: Low Cut 12/48, Low Shelf, Bell, Notch, High Shelf, High Cut 12/48"
+    detail: ""
+  - title: "Sample rates: 44.1, 48, 88.2, 96, 192 kHz"
+    detail: ""
+  - title: "Per-band Threshold and Dyn Range, 3 dB soft knee"
+    detail: ""
+  - title: "Detection: internal 36 dB/oct band detector (Int) or external full-spectrum sidechain (SC A / SC B), Int/SC Mix"
+    detail: ""
+  - title: "Headphones audition, RTA toggle, disclosure drawer"
+    detail: ""
+  - title: "0.00% CPU for bands at 0 dB with dynamics off; independent multi-instance memory; Live 11/12 theme sync"
+    detail: ""
+  - title: "Dual-resolution FFT analyzer and threshold tip highlights (v0.05 — Patreon early access)"
+    detail: ""
+
+# Compatibility & Alpha Feedback:
+compatibility:
+  tested_on: "Tested: Ableton Live 12 + Max 9, Windows. macOS and Live 11 untested — reports welcome."
+  alpha_note: "Install: Drag the .amxd onto a track or save to User Library/Presets/Audio Effects/Max Audio Effect/."
