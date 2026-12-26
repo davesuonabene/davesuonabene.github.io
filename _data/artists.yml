@@ -33,6 +33,7 @@
 - { name: "Family Habits"                                      , weight: 2 }
 - { name: "Fan Fath Al"                                        , weight: 1 }
 - { name: "Faraci"                                             , weight: 3 }
+- { name: "F.E.A."                                             , weight: 2 }
 - { name: "Francoblu"                                          , weight: 1 }
 - { name: "Frenesya"                                           , weight: 1 }
 - { name: "Gaia Morelli"                                       , weight: 1 }
@@ -150,3 +151,5 @@
 - { name: "Duo Bucolico"                                       , weight: 4 }
 - { name: "Slate Collective"                                   , weight: 2 }
 - { name: "Le Cannibale"                                       , weight: 3 }
+- { name: "Grime Spitterz"                                     , weight: 4 }
+
