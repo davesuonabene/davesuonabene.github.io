@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%}
+  Normalize each entry to "name¦weight" (plain string = weight 2), then sort by name.
+{%- endcomment -%}
+{%- assign rows = "" | split: "" -%}
+{%- for a in site.data.artists -%}
+  {%- assign name = a.name | default: a -%}
+  {%- assign w = a.weight | default: 2 | plus: 0 -%}
+  {%- if w < 1 or w > 4 -%}{%- assign w = 2 -%}{%- endif -%}
+  {%- assign row = name | append: "¦" | append: w | split: "¦¦" -%}
+  {%- assign rows = rows | concat: row -%}
+{%- endfor -%}
+{%- assign rows = rows | sort_natural -%}
+<style>
+.container[role="main"]{max-width:100%!important;width:100%!important;padding-inline:clamp(1.25rem,3.5vw,3.5rem)!important;box-sizing:border-box}
+.ww{width:100%;max-width:100%;margin:0;padding:.5rem 0 4rem;box-sizing:border-box;color:var(--global-text-color)}
+.ww-top{margin-bottom:3rem}
+.ww h1{font-size:2rem;font-weight:600;letter-spacing:-.02em;margin:0}
+.ww-sub{margin:.4rem 0 0;font-size:.85rem;color:var(--global-text-color-light)}
+.tw{font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.03em}
+.tw span{white-space:normal;overflow-wrap:break-word}
+.tw .ww-letter-block{margin:0;text-align:left;padding:.45rem 18% .45rem 0}
+.tw .ww-letter-block:nth-child(even){text-align:right;padding:.45rem 0 .45rem 18%}
+.tw .ww-letter-block + .ww-letter-block{border-top:1px solid var(--global-divider-color)}
+.tw .sep::before{content:"/";opacity:.25;padding:0 .25em}
+/* presence by weight: 1 quiet, 2 default, 3 featured, 4 headliner */
+.tw .w1{font-size:.72em;font-weight:300;opacity:.45}
+.tw .w2{font-weight:600}
+.tw .w3{font-size:1.3em;font-weight:700}
+.tw .w4{font-size:1.75em;font-weight:900;letter-spacing:-.045em}
+.tw .ww-more{display:block;font-style:italic;color:var(--global-text-color-light);font-size:.55em;margin-top:1rem;text-align:right}
+@media (max-width:576px){.tw .ww-letter-block,.tw .ww-letter-block:nth-child(even){padding-left:0;padding-right:0}}
+</style>
+<div class="ww">
+  <div class="ww-top"><h1>Worked with</h1><p class="ww-sub">Selected live audio credits — among others</p></div>
+  {%- assign letters = "" -%}
+  {%- for r in rows -%}
+    {%- assign c = r | slice: 0 | upcase -%}
+    {%- unless letters contains c -%}{%- assign letters = letters | append: c -%}{%- endunless -%}
+  {%- endfor -%}
+  <div class="tw">
+    {%- assign ls = letters | split: "" -%}
+    {%- for c in ls -%}
+    <p class="ww-letter-block">
+      {%- assign first = true -%}
+      {%- for r in rows -%}
+        {%- assign parts = r | split: "¦" -%}
+        {%- assign f = parts[0] | slice: 0 | upcase -%}
+        {%- if f == c -%}
+          {%- unless first %}<i class="sep"></i>{% endunless -%}
+          <span class="w{{ parts[1] }}">{{ parts[0] }}</span>
+          {%- assign first = false -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+    {%- endfor -%}
+    <span class="ww-more">and others</span>
+  </div>
+</div>
