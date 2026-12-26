@@ -1,181 +1,152 @@
-# worked with — one artist per line, names only. order doesn't matter (sorted A–Z).
-# plain name = default presence:      - "Artist Name"
-# set presence with a weight 1–4:     - { name: "Artist Name", weight: 3 }
+# worked with — names only. order doesn't matter (sorted A–Z on the page).
 # weight: 1 quiet · 2 default · 3 featured · 4 headliner
-- "Abo Abo"
-- "ACIDR3AM"
-- "Addict Ameba"
-- "Agnese Menguzzato"
-- "Agua y Agio"
-- "Aimless"
-- "Ana Charum & Chris Laraffe"
-- "Anthony Rother"
-- "Artemide"
-- "ATARDE"
-- "Atrice"
-- "Aut of Tune Collective"
-- "AUT!"
-- "Bakir"
-- "Banadisa"
-- "Bear Bones, Lay Low"
-- "Beetamax"
-- "Ben e Franky G"
-- "Berlina"
-- "Beyond the Chasm"
-- "Bienoise"
-- "Black One Roots"
-- "Blackblood"
-- "Brucherò nei Pascoli"
-- "Calendar"
-- "Camilla Barbarito"
-- "Cantanti all'Opera (Associazione Sonomusica)"
-- "Carlos Ugueto e Afropolis"
-- "Caveiras"
-- "Centrale Termica"
-- "Cheyenne.mov"
-- "Christian The Seagull"
-- "Columbia"
-- "Corde"
-- "Dario Comparini"
-- "DDUMA"
-- "De Strangers meet Eddie T-Bone"
-- "Deaf Kaki Chumpy"
-- "Delikwe"
-- "Desert Kosmo"
-- "Dirty Noise"
-- "Dlemma"
-- "Doobie Snack"
-- "DTS"
-- "Egreen"
-- "Electrik Fingerz"
-- "Eli Zem"
-- "Emilianoakario"
-- "EMMA + ospiti"
-- "Family Habits"
-- "Fan Fath Al"
-- "Faraci"
-- "Fitza"
-- "Francesco Pipitone & Anna Riti (w/ Mattia Solimano)"
-- "Francoblu"
-- "Frank Aliaga y su pandilla"
-- "Frenesya"
-- "Fula (25campa)"
-- "Gaia Morelli"
-- "Gato Tomato"
-- "Gerland De Pardieu"
-- "Ginger Ale Duo Acustico"
-- "Giovanni Milani"
-- "Giovedì"
-- "Grida"
-- "Hank"
-- "Harmonium Orchestra"
-- "I Briganti"
-- "I Briganti, Musica dal Sud"
-- "I/O Multimedia"
-- "Il Cairo"
-- "Innersound Texture"
-- "INSANE TEKNOLOGY"
-- "Intesi Come Tram"
-- "Itmi Up"
-- "Jack Nur"
-- "Jade Spring"
-- "Jazzmopolitan"
-- "Johnny Marsiglia & Microspasmi"
-- "Juck"
-- "Kahlumet"
-- "Kaostatico"
-- "KBB Orchestra"
-- "Krista Bourgeois"
-- "La Chorry Band de Milano"
-- "LaFil Swing"
-- "Lali e Orbit"
-- "Lilian More"
-- "Linfa"
-- "Live Looping con Gli Amici"
-- "Ljia"
-- "Loner Tennis Club"
-- "LoreDT"
-- "Los Desperados Trio"
-- "LS17"
-- "Luchino Luce"
-- "M.C. Muso"
-- "Madaoki"
-- "Malafede"
-- "Mars on Suicide"
-- "Martellini"
-- "Martino Mora"
-- "Maschi Sensibili"
-- "Mass Demonstration"
-- "Matias e Enne"
-- "Mattia Pirrotta"
-- "Matu y La Tribù"
-- "Mean Time"
-- "Merli Armisa"
-- "Mesosauna"
-- "Metcalfa"
-- "Mille Punti"
-- "Mofunk"
-- "MOLOTOV"
-- "Mowgli"
-- "Music is Calling (Crescendorchestra)"
-- "Nameless"
-- "Nic T"
-- "NIMA"
-- "NO DK"
-- "No Sex Before Marriage"
-- "Noloize Band"
-- "Non un dj set"
-- "Not My Value"
-- "Novablu"
-- "NOVE"
-- "Nuhara"
-- "Ombra"
-- "Orchestra Quelli di Spazio (Orchestra Pontano)"
-- "Orisha"
-- "OTR / Gente Guasta"
-- "Palea"
-- "Pepeta"
-- "Pepeta & The Dream Team"
-- "Per Asperax"
-- "Pitch Red"
-- "Planet Butter"
-- "Plastique01"
-- "Prima Alba"
-- "PRZ"
-- "Rain Taylor"
-- "Red Baron's Trio"
-- "Rednilo"
-- "Rəhman Məmmədli"
-- "Riciclette"
-- "Rodd (25campa)"
-- "Sara Hebe"
-- "SGA"
-- "Siksoul"
-- "Silvia Reale"
-- "Slikback"
-- "SLWJM"
-- "Sonomusica Show Choir"
-- "Sova Sunset"
-- "Spakkabrianza"
-- "Spare Time Trio"
-- "Spazio Calmo"
-- "Status Limbo"
-- "Sunomi Sain"
-- "Tai Paz"
-- "Taistoi"
-- "Teka P"
-- "Televitreo"
-- "The Good News Female Gospel Choir"
-- "The Leaf"
-- "Todo Bardo Band"
-- "TuTe"
-- "TV Dust"
-- "Utopia filez"
-- "Vanegas"
-- "Velia"
-- "Wayloz"
-- "Wunder Tandem"
-- "Xeuda"
-- "Xylema"
-- "Yarakì"
-- "Years of Denial"
+# add an artist by copying a line; remove one by deleting its line.
+
+# --- NAMA ---
+- { name: "Addict Ameba"                                       , weight: 4 }
+- { name: "Agnese Menguzzato"                                  , weight: 1 }
+- { name: "Agua y Agio"                                        , weight: 2 }
+- { name: "Ana Charum & Chris Laraffe"                         , weight: 1 }
+- { name: "Artemide"                                           , weight: 1 }
+- { name: "ATARDE"                                             , weight: 1 }
+- { name: "Aut of Tune Collective"                             , weight: 1 }
+- { name: "Banadisa"                                           , weight: 1 }
+- { name: "Beetamax"                                           , weight: 1 }
+- { name: "Ben e Franky G"                                     , weight: 1 }
+- { name: "Berlina"                                            , weight: 3 }
+- { name: "Beyond the Chasm"                                   , weight: 1 }
+- { name: "Bienoise"                                           , weight: 1 }
+- { name: "Brucherò nei Pascoli"                               , weight: 2 }
+- { name: "Cantanti all'Opera (Associazione Sonomusica)"       , weight: 1 }
+- { name: "Carlos Ugueto e Afropolis"                          , weight: 1 }
+- { name: "Caveiras"                                           , weight: 2 }
+- { name: "Centrale Termica"                                   , weight: 1 }
+- { name: "Cheyenne"                                           , weight: 3 }
+- { name: "Columbia"                                           , weight: 2 }
+- { name: "Dario Comparini"                                    , weight: 1 }
+- { name: "DDUMA"                                              , weight: 2 }
+- { name: "De Strangers"                                       , weight: 2 }
+- { name: "Deaf Kaki Chumpy"                                   , weight: 1 }
+- { name: "DTS"                                                , weight: 1 }
+- { name: "Egreen"                                             , weight: 4 }
+- { name: "Emilianoakario"                                     , weight: 1 }
+- { name: "Family Habits"                                      , weight: 2 }
+- { name: "Fan Fath Al"                                        , weight: 1 }
+- { name: "Faraci"                                             , weight: 3 }
+- { name: "Francoblu"                                          , weight: 1 }
+- { name: "Frenesya"                                           , weight: 1 }
+- { name: "Gaia Morelli"                                       , weight: 1 }
+- { name: "Gato Tomato"                                        , weight: 2 }
+- { name: "Gerland De Pardieu"                                 , weight: 1 }
+- { name: "Ginger Ale Duo Acustico"                            , weight: 1 }
+- { name: "Giovedì"                                            , weight: 2 }
+- { name: "Grida"                                              , weight: 1 }
+- { name: "Hank"                                               , weight: 1 }
+- { name: "Harmonium Orchestra"                                , weight: 1 }
+- { name: "I Briganti"                                         , weight: 3 }
+- { name: "I/O Multimedia"                                     , weight: 4 }
+- { name: "Il Cairo"                                           , weight: 1 }
+- { name: "Intesi Come Tram"                                   , weight: 1 }
+- { name: "Jade Spring"                                        , weight: 1 }
+- { name: "Jazzmopolitan"                                      , weight: 2 }
+- { name: "Juck"                                               , weight: 1 }
+- { name: "Kahlumet"                                           , weight: 2 }
+- { name: "Kaostatico"                                         , weight: 1 }
+- { name: "KBB Orchestra"                                      , weight: 4 }
+- { name: "Krista Bourgeois"                                   , weight: 1 }
+- { name: "Lali e Orbit"                                       , weight: 1 }
+- { name: "Lilian More"                                        , weight: 1 }
+- { name: "Linfa"                                              , weight: 1 }
+- { name: "Ljia"                                               , weight: 1 }
+- { name: "Loner Tennis Club"                                  , weight: 2 }
+- { name: "LoreDT"                                             , weight: 3 }
+- { name: "Los Desperados Trio"                                , weight: 1 }
+- { name: "LS17"                                               , weight: 1 }
+- { name: "Luchino Luce"                                       , weight: 1 }
+- { name: "M.C. Muso"                                          , weight: 3 }
+- { name: "Madaoki"                                            , weight: 1 }
+- { name: "Malafede"                                           , weight: 1 }
+- { name: "Mars on Suicide"                                    , weight: 1 }
+- { name: "Martellini"                                         , weight: 1 }
+- { name: "Martino Mora"                                       , weight: 1 }
+- { name: "Maschi Sensibili"                                   , weight: 3 }
+- { name: "Matias e Enne"                                      , weight: 1 }
+- { name: "Mattia Pirrotta"                                    , weight: 1 }
+- { name: "Matu y La Tribù"                                    , weight: 3 }
+- { name: "Mean Time"                                          , weight: 1 }
+- { name: "Mesosauna"                                          , weight: 3 }
+- { name: "Metcalfa"                                           , weight: 1 }
+- { name: "Mille Punti"                                        , weight: 1 }
+- { name: "Mofunk"                                             , weight: 2 }
+- { name: "Crescendorchestra"                                  , weight: 1 }
+- { name: "Nic T"                                              , weight: 1 }
+- { name: "NIMA"                                               , weight: 1 }
+- { name: "NO DK"                                              , weight: 1 }
+- { name: "No Sex Before Marriage"                             , weight: 1 }
+- { name: "Noloize Band"                                       , weight: 1 }
+- { name: "Not My Value"                                       , weight: 1 }
+- { name: "Novablu"                                            , weight: 3 }
+- { name: "NOVE"                                               , weight: 1 }
+- { name: "Nuhara"                                             , weight: 3 }
+- { name: "Ombra"                                              , weight: 4 }
+- { name: "Orchestra Quelli di Spazio (Orchestra Pontano)"     , weight: 1 }
+- { name: "Orisha"                                             , weight: 1 }
+- { name: "Pepeta"                                             , weight: 3 }
+- { name: "Per Asperax"                                        , weight: 1 }
+- { name: "Pitch Red"                                          , weight: 1 }
+- { name: "Planet Butter"                                      , weight: 3 }
+- { name: "Prima Alba"                                         , weight: 4 }
+- { name: "PRZ"                                                , weight: 1 }
+- { name: "Rain Taylor"                                        , weight: 1 }
+- { name: "Red Baron's Trio"                                   , weight: 1 }
+- { name: "Rednilo"                                            , weight: 1 }
+- { name: "Rəhman Məmmədli"                                    , weight: 1 }
+- { name: "Riciclette"                                         , weight: 4 }
+- { name: "Rodd (25campa)"                                     , weight: 1 }
+- { name: "SGA"                                                , weight: 4 }
+- { name: "Siksoul"                                            , weight: 1 }
+- { name: "Silvia Reale"                                       , weight: 1 }
+- { name: "Slikback"                                           , weight: 1 }
+- { name: "Sonomusica Show Choir"                              , weight: 1 }
+- { name: "Sova Sunset"                                        , weight: 1 }
+- { name: "Spakkabrianza"                                      , weight: 1 }
+- { name: "Spare Time Trio"                                    , weight: 3 }
+- { name: "Spazio Calmo"                                       , weight: 1 }
+- { name: "Status Limbo"                                       , weight: 1 }
+- { name: "Sunomi Sain"                                        , weight: 4 }
+- { name: "Tai Paz"                                            , weight: 1 }
+- { name: "Taistoi"                                            , weight: 1 }
+- { name: "Teka P"                                             , weight: 1 }
+- { name: "The Good News Female Gospel Choir"                  , weight: 1 }
+- { name: "The Leaf"                                           , weight: 1 }
+- { name: "Todo Bardo"                                         , weight: 3 }
+- { name: "TuTe"                                               , weight: 4 }
+- { name: "TV Dust"                                            , weight: 1 }
+- { name: "Utopia filez"                                       , weight: 1 }
+- { name: "Velia"                                              , weight: 1 }
+- { name: "Wayloz"                                             , weight: 1 }
+- { name: "Xeuda"                                              , weight: 1 }
+- { name: "Xylema"                                             , weight: 1 }
+- { name: "Yarakì"                                             , weight: 1 }
+- { name: "Years of Denial"                                    , weight: 1 }
+
+# — Milano Sud Festival 2026 —
+- { name: "232aps"                                             , weight: 1 }
+- { name: "Afonk"                                              , weight: 1 }
+- { name: "Al Doum & The Faryds"                               , weight: 3 }
+- { name: "Evra"                                               , weight: 1 }
+- { name: "FONC"                                               , weight: 1 }
+- { name: "Gioia Lucia"                                        , weight: 3 }
+- { name: "Janaki"                                             , weight: 1 }
+- { name: "Liah Vaen"                                          , weight: 1 }
+- { name: "Mefisto Brass"                                      , weight: 4 }
+- { name: "Queen of Saba"                                      , weight: 4 }
+- { name: "Sottobosco Showcase"                                , weight: 1 }
+- { name: "Tres"                                               , weight: 1 }
+- { name: "Versailles"                                         , weight: 2 }
+- { name: "Zambo Super Pizza"                                  , weight: 3 }
+
+# - OTHERS -
+- { name: "Duo Bucolico"                                       , weight: 4 }
+- { name: "Slate Collective"                                   , weight: 2 }
+- { name: "Le Cannibale"                                       , weight: 3 }

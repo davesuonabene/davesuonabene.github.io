@@ -18,7 +18,6 @@ layout: default
 .ww{width:100%;max-width:100%;margin:0;padding:.5rem 0 4rem;box-sizing:border-box;color:var(--global-text-color)}
 .ww-top{margin-bottom:3rem}
 .ww h1{font-size:2rem;font-weight:600;letter-spacing:-.02em;margin:0}
-.ww-sub{margin:.4rem 0 0;font-size:.85rem;color:var(--global-text-color-light)}
 .tw{font-size:clamp(1.5rem,3vw,2.6rem);line-height:1.15;letter-spacing:-.03em}
 .tw span{white-space:normal;overflow-wrap:break-word}
 .tw .ww-letter-block{margin:0;text-align:left;padding:.45rem 18% .45rem 0}
@@ -26,15 +25,15 @@ layout: default
 .tw .ww-letter-block + .ww-letter-block{border-top:1px solid var(--global-divider-color)}
 .tw .sep::before{content:"/";opacity:.25;padding:0 .25em}
 /* presence by weight: 1 quiet, 2 default, 3 featured, 4 headliner */
-.tw .w1{font-size:.72em;font-weight:300;opacity:.45}
+.tw .w1{font-size:.85em;font-weight:300;opacity:.55}
 .tw .w2{font-weight:600}
-.tw .w3{font-size:1.3em;font-weight:700}
-.tw .w4{font-size:1.75em;font-weight:900;letter-spacing:-.045em}
+.tw .w3{font-size:1.14em;font-weight:700}
+.tw .w4{font-size:1.3em;font-weight:900;letter-spacing:-.035em}
 .tw .ww-more{display:block;font-style:italic;color:var(--global-text-color-light);font-size:.55em;margin-top:1rem;text-align:right}
 @media (max-width:576px){.tw .ww-letter-block,.tw .ww-letter-block:nth-child(even){padding-left:0;padding-right:0}}
 </style>
 <div class="ww">
-  <div class="ww-top"><h1>Worked with</h1><p class="ww-sub">Selected live audio credits — among others</p></div>
+  <div class="ww-top"><h1>Worked for</h1></div>
   {%- assign letters = "" -%}
   {%- for r in rows -%}
     {%- assign c = r | slice: 0 | upcase -%}

@@ -1,7 +1,7 @@
 ---
 layout: artists
-title: Worked with
-permalink: /worked-with/
+title: "Worked for"
+permalink: /worked-for/
 nav: false
 sitemap: false
 noindex: true
